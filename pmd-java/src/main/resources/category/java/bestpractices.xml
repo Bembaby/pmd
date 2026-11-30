@@ -1413,14 +1413,22 @@ public class Foo {
     <rule name="ReplaceOptionalGet"
           language="java"
           since="7.31.0"
+          minimumLanguageVersion="10"
           message="Avoid using `Optional.get()`; use `Optional.orElseThrow()` instead"
-          class="net.sourceforge.pmd.lang.java.rule.bestpractices.ReplaceOptionalGetRule"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule"
           externalInfoUrl="${pmd.website.baseurl}/pmd_rules_java_bestpractices.html#replaceoptionalget">
         <description>
             In Java 10 and later, `Optional.orElseThrow()` is preferred over `Optional.get()`.
             `Optional.get()` is not transparent about throwing an exception when the optional is empty.
         </description>
         <priority>3</priority>
+        <properties>
+            <property name="xpath">
+                <value><![CDATA[
+//MethodCall[pmd-java:matchesSig("java.util.Optional#get()")]
+                ]]></value>
+            </property>
+        </properties>
         <example>
 <![CDATA[
 public Foo run(Optional<Foo> fooOptional) {
