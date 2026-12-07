@@ -1,0 +1,23 @@
+name: PMD full verification
+on:
+  push:
+    branches: [verify/pmd-7093]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 9efb2f26f8cf8c0a54f4b891094b1ec14d3bbb8d
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Focused regression tests
+        run: ./mvnw -B -ntp -pl pmd-apex -am test -Dtest=ApexFileLanguageVersionTest,ApexUnitTestClassShouldHaveRunRelevantTestsAnnotationApiVersionTest,ApexParserTest -Dsurefire.failIfNoSpecifiedTests=false
+      - name: Full build
+        run: ./mvnw clean verify -B -ntp
